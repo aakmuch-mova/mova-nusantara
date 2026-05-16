@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVA Cashbank - Ubah Belanja Menjadi Pendapatan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .gradient-text {
+            background: linear-gradient(90deg, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-mova { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .card-glow:hover { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); transform: translateY(-5px); transition: all 0.3s ease; }
+        
+        /* Accordion Style for FAQ */
+        .faq-item input:checked ~ .faq-content { max-height: 200px; padding-bottom: 1.5rem; }
+        .faq-item input:checked ~ .faq-title i { transform: rotate(180deg); }
+        .faq-content { max-height: 0; overflow: hidden; transition: all 0.3s ease-out; }
+    </style>
+</head>
+<body class="bg-slate-900 text-white overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center font-extrabold text-xl shadow-lg shadow-indigo-500/20">M</div>
+                <span class="text-2xl font-bold tracking-tighter">MOVA <span class="text-indigo-400">Cashbank</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#solusi" class="hover:text-indigo-400 transition">Solusi</a>
+                <a href="#cara-kerja" class="hover:text-indigo-400 transition">Cara Kerja</a>
+                <a href="#affiliate" class="hover:text-indigo-400 transition">Bisnis</a>
+                <a href="#faq" class="hover:text-indigo-400 transition">FAQ</a>
+            </div>
+            <a href="#daftar" class="bg-indigo-600 hover:bg-indigo-700 px-6 py-2 rounded-full text-sm font-bold transition shadow-lg shadow-indigo-500/30">Mulai Sekarang</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-40 pb-20 px-6">
+        <div class="container mx-auto flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0">
+                <span class="inline-block py-1 px-3 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold mb-4 tracking-widest uppercase">Peluang Digital Terintegrasi</span>
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+                    Ubah <span class="gradient-text">Belanja Rutin</span> Menjadi Keran <span class="text-white">Passive Income</span>
+                </h1>
+                <p class="text-gray-400 text-lg mb-8 leading-relaxed max-w-lg">
+                    Cukup belanja seperti biasa di <span class="text-white font-semibold">Shopee & TikTok Shop</span> melalui MOVA, dan nikmati cashback tunai hingga 80% yang bisa dicairkan langsung.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="#daftar" class="bg-white text-indigo-900 px-8 py-4 rounded-xl font-bold text-center hover:bg-indigo-50 transition shadow-xl">
+                        Daftar Gratis Sekarang
+                    </a>
+                    <a href="#cara-kerja" class="border border-white/20 px-8 py-4 rounded-xl font-bold text-center hover:bg-white/5 transition">
+                        Cara Kerja Integrasi
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 relative">
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-indigo-600/20 rounded-full blur-3xl"></div>
+                <div class="glass p-6 rounded-3xl relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-orange-500/10 p-6 rounded-2xl border border-orange-500/20 text-center">
+                            <i class="fab fa-shopee text-4xl text-orange-500 mb-2"></i>
+                            <p class="text-xs font-bold">Terhubung</p>
+                        </div>
+                        <div class="bg-pink-500/10 p-6 rounded-2xl border border-pink-500/20 text-center">
+                            <i class="fab fa-tiktok text-4xl text-white mb-2"></i>
+                            <p class="text-xs font-bold">Terhubung</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 bg-slate-800 rounded-xl p-4 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase">Estimasi Cashback</p>
+                            <p class="text-xl font-bold text-green-400">Rp 250.000</p>
+                        </div>
+                        <i class="fas fa-arrow-down text-indigo-400 animate-bounce"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detail Produk (Integrasi) -->
+    <section id="cara-kerja" class="py-20 bg-slate-800/20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Integrasi Tanpa Batas</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Kami tidak mengubah kebiasaan belanja Anda. Kami hanya menambahkan nilai di setiap transaksinya.</p>
+            </div>
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 grid grid-cols-1 gap-6">
+                    <div class="flex gap-6 p-6 glass rounded-2xl card-glow">
+                        <div class="shrink-0 w-12 h-12 bg-indigo-500 rounded-full flex items-center justify-center font-bold">1</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Buka Aplikasi MOVA</h4>
+                            <p class="text-gray-400 text-sm">Masuk ke dashboard MOVA dan pilih marketplace favorit Anda (Shopee atau TikTok Shop).</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 p-6 glass rounded-2xl card-glow">
+                        <div class="shrink-0 w-12 h-12 bg-indigo-500 rounded-full flex items-center justify-center font-bold">2</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Belanja Seperti Biasa</h4>
+                            <p class="text-gray-400 text-sm">Anda akan diarahkan ke aplikasi marketplace. Pilih barang, masukkan keranjang, dan bayar dengan metode apa pun.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-6 p-6 glass rounded-2xl card-glow">
+                        <div class="shrink-0 w-12 h-12 bg-indigo-500 rounded-full flex items-center justify-center font-bold">3</div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Cashback Terdeteksi Otomatis</h4>
+                            <p class="text-gray-400 text-sm">Sistem MOVA mencatat transaksi Anda dan memberikan cashback tunai hingga 80% dari komisi marketplace.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <div class="relative p-8 glass rounded-3xl border-indigo-500/30">
+                        <h3 class="text-2xl font-bold mb-6">Mengapa Lewat MOVA?</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-green-400 mt-1"></i>
+                                <span><strong class="text-white">Harga Tetap Sama:</strong> Tidak ada markup harga, tetap bisa pakai voucher marketplace.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-green-400 mt-1"></i>
+                                <span><strong class="text-white">Multi-Platform:</strong> Satu akun untuk berbagai toko online terbesar.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-check-circle text-green-400 mt-1"></i>
+                                <span><strong class="text-white">Cairkan ke Bank:</strong> Saldo MOVA bisa ditarik langsung ke rekening bank atau e-wallet.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold">Apa Kata Mereka?</h2>
+                <p class="text-gray-400 mt-2">Ribuan mitra telah merasakan manfaat dari ekosistem MOVA.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass p-8 rounded-3xl relative italic text-gray-300">
+                    <i class="fas fa-quote-left text-indigo-500/30 text-5xl absolute top-6 left-6"></i>
+                    <p class="relative z-10 mb-6">"Awalnya cuma iseng belanja deterjen lewat MOVA, eh ternyata beneran dapet cashback. Sekarang malah asik jalanin bisnis affiliate-nya, bonusnya lumayan banget buat uang dapur!"</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://i.pravatar.cc/100?u=women1" class="w-12 h-12 rounded-full border-2 border-indigo-500" alt="Siska">
+                        <div>
+                            <p class="font-bold text-white not-italic">Siska Amelia</p>
+                            <p class="text-xs text-gray-500 not-italic">Ibu Rumah Tangga</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-3xl relative italic text-gray-300">
+                    <i class="fas fa-quote-left text-indigo-500/30 text-5xl absolute top-6 left-6"></i>
+                    <p class="relative z-10 mb-6">"Sebagai mahasiswa, MOVA ini penyelamat banget. Belanja kebutuhan kos dapet cashback, terus ajak temen-temen gabung dapet komisi. Passive income-nya nyata!"</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://i.pravatar.cc/100?u=men1" class="w-12 h-12 rounded-full border-2 border-indigo-500" alt="Budi">
+                        <div>
+                            <p class="font-bold text-white not-italic">Rian Hidayat</p>
+                            <p class="text-xs text-gray-500 not-italic">Mahasiswa</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-3xl relative italic text-gray-300">
+                    <i class="fas fa-quote-left text-indigo-500/30 text-5xl absolute top-6 left-6"></i>
+                    <p class="relative z-10 mb-6">"Platform yang sangat cerdas. Integrasi dengan TikTok Shop-nya lancar banget. Saya ambil paket Partner dan dalam sebulan sudah balik modal berkali-kali lipat."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://i.pravatar.cc/100?u=men2" class="w-12 h-12 rounded-full border-2 border-indigo-500" alt="Andre">
+                        <div>
+                            <p class="font-bold text-white not-italic">Andre Pratama</p>
+                            <p class="text-xs text-gray-500 not-italic">Digital Marketer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing (Simplified Version for better flow) -->
+    <section id="affiliate" class="py-20 bg-slate-900 border-t border-white/5">
+        <div class="container mx-auto px-6 text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold">Pilih Lisensi Bisnis Anda</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto px-6">
+            <!-- Agent -->
+            <div class="glass p-8 rounded-3xl border-white/5 flex flex-col h-full">
+                <h3 class="text-xl font-bold mb-4">Agent Affiliate</h3>
+                <div class="text-3xl font-bold mb-6">Rp 99.000<span class="text-sm font-normal text-gray-400">/Tahun</span></div>
+                <ul class="space-y-3 mb-8 text-left text-sm text-gray-400">
+                    <li><i class="fas fa-check text-indigo-400 mr-2"></i> Komisi Penjualan 10%</li>
+                    <li><i class="fas fa-check text-indigo-400 mr-2"></i> Akses 1 Level Kedalaman</li>
+                    <li><i class="fas fa-check text-indigo-400 mr-2"></i> Dashboard Standar</li>
+                </ul>
+                <button class="w-full py-3 rounded-xl border border-indigo-500 text-indigo-400 font-bold hover:bg-indigo-500 hover:text-white transition">Pilih Agent</button>
+            </div>
+            <!-- Partner -->
+            <div class="glass p-8 rounded-3xl border-indigo-500 bg-indigo-600/10 flex flex-col h-full relative ring-2 ring-indigo-500 shadow-2xl">
+                <div class="absolute -top-3 right-6 bg-indigo-500 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-tighter">Terbaik</div>
+                <h3 class="text-xl font-bold mb-4">Partner Affiliate</h3>
+                <div class="text-3xl font-bold mb-6">Rp 599.000<span class="text-sm font-normal text-gray-400">/Lifetime</span></div>
+                <ul class="space-y-3 mb-8 text-left text-sm text-gray-300">
+                    <li><i class="fas fa-star text-yellow-400 mr-2"></i> Komisi Penjualan 20%</li>
+                    <li><i class="fas fa-star text-yellow-400 mr-2"></i> Akses 3 Level Kedalaman</li>
+                    <li><i class="fas fa-star text-yellow-400 mr-2"></i> Passive Income Berjenjang</li>
+                    <li><i class="fas fa-check text-indigo-400 mr-2"></i> Materi Eksklusif & Support</li>
+                </ul>
+                <button class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition">Pilih Partner</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-slate-800/20">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold">Pertanyaan Umum</h2>
+            </div>
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item glass rounded-2xl px-6">
+                    <input type="checkbox" id="faq1" class="hidden">
+                    <label for="faq1" class="faq-title flex justify-between items-center py-5 cursor-pointer font-bold">
+                        <span>Apakah aman belanja lewat MOVA?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300 text-indigo-400"></i>
+                    </label>
+                    <div class="faq-content text-gray-400 text-sm">
+                        Sangat aman. Transaksi tetap dilakukan di aplikasi resmi Shopee atau TikTok Shop. MOVA hanya mencatat riwayat transaksi untuk memberikan cashback. Data login marketplace Anda tetap aman di platform mereka masing-masing.
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="faq-item glass rounded-2xl px-6">
+                    <input type="checkbox" id="faq2" class="hidden">
+                    <label for="faq2" class="faq-title flex justify-between items-center py-5 cursor-pointer font-bold">
+                        <span>Kapan cashback saya bisa dicairkan?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300 text-indigo-400"></i>
+                    </label>
+                    <div class="faq-content text-gray-400 text-sm">
+                        Setelah status pesanan di marketplace dinyatakan "Selesai" dan melewati masa garansi (biasanya 7-14 hari), saldo MOVA Anda akan diverifikasi dan siap ditarik ke rekening pribadi Anda.
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="faq-item glass rounded-2xl px-6">
+                    <input type="checkbox" id="faq3" class="hidden">
+                    <label for="faq3" class="faq-title flex justify-between items-center py-5 cursor-pointer font-bold">
+                        <span>Apa bedanya Agent dan Partner?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300 text-indigo-400"></i>
+                    </label>
+                    <div class="faq-content text-gray-400 text-sm">
+                        Agent cocok untuk pemula dengan komisi 10% dan hanya 1 level. Partner adalah pilihan terbaik dengan komisi 20% dan akses passive income hingga 3 level kedalaman seumur hidup (Lifetime).
+                    </div>
+                </div>
+                <!-- FAQ Item 4 -->
+                <div class="faq-item glass rounded-2xl px-6">
+                    <input type="checkbox" id="faq4" class="hidden">
+                    <label for="faq4" class="faq-title flex justify-between items-center py-5 cursor-pointer font-bold">
+                        <span>Bagaimana cara mengajak orang lain bergabung?</span>
+                        <i class="fas fa-chevron-down transition-transform duration-300 text-indigo-400"></i>
+                    </label>
+                    <div class="faq-content text-gray-400 text-sm">
+                        Anda akan mendapatkan Link Referral unik di dashboard. Bagikan link tersebut ke media sosial atau teman. Jika mereka mendaftar dan belanja, Anda akan mendapatkan komisi otomatis.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Footer -->
+    <footer id="daftar" class="py-20 bg-slate-950 border-t border-white/5">
+        <div class="container mx-auto px-6 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-extrabold mb-8">Saatnya Berhenti Jadi Penonton, <br><span class="text-indigo-400">Mulai Jadi Pemilik Bisnis!</span></h2>
+                <p class="text-gray-400 mb-12 text-lg">Daftar sekarang dan nikmati cashback pertama Anda hari ini.</p>
+                <div class="flex flex-col items-center gap-8">
+                    <a href="#" class="bg-indigo-600 px-12 py-5 rounded-2xl font-black text-xl hover:bg-indigo-700 transition transform hover:scale-110 shadow-2xl shadow-indigo-600/20">
+                        AKSES DASHBOARD GRATIS <i class="fas fa-rocket ml-2"></i>
+                    </a>
+                    <div class="flex gap-8 opacity-50 grayscale hover:grayscale-0 transition">
+                        <i class="fab fa-shopee text-3xl"></i>
+                        <i class="fab fa-tiktok text-3xl"></i>
+                        <i class="fas fa-university text-3xl"></i>
+                    </div>
+                    <p class="text-[10px] text-gray-600 uppercase tracking-[0.2em]">Copyright 2024 MOVA Cashbank Digital Indonesia</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Help Button -->
+    <a href="#" class="fixed bottom-6 right-6 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-2xl hover:scale-110 transition z-50">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
